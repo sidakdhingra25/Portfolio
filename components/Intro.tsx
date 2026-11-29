@@ -1,7 +1,8 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { Briefcase, Code, Mail, AtSign, Globe2, Copy, Check, FileText } from 'lucide-react'
+import Link from 'next/link'
+import { Briefcase, Code, Layers, Mail, AtSign, Globe2, Copy, Check, FileText } from 'lucide-react'
 import { useState, useEffect, useRef } from 'react'
 import { reveal } from './animations'
 import { useLenis } from 'lenis/react'
@@ -50,7 +51,14 @@ export function Intro() {
       <p>
         Less interested in whether an agent gets the right answer than in why it got there.</p>
       <p>
-        Design-curious and drawn to creating simple, thoughtful interfaces.
+        Design-curious and drawn to creating simple, thoughtful{' '}
+        <strong>
+          <Link href="/ui-components" className="inline-flex items-baseline gap-1 group">
+            <Layers className="w-3.5 h-3.5 self-center" />
+            <span className="underline underline-offset-2">UI components</span>
+          </Link>
+        </strong>{' '}
+        and interfaces.
       </p>
       <p>
         Always open to new opportunities and connections, so feel free to reach out at <a href="https://x.com/justsidak" target="_blank" rel="noopener noreferrer" className="pill inline-flex items-baseline gap-1"><img src="https://www.google.com/s2/favicons?domain=x.com&sz=32" alt="X" className="w-3 h-3 self-center rounded-xs" /> justsidak</a>, <a href="https://drive.google.com/file/d/1IJrEkk3xGH4vj6GgFeI6wiRORg02z-fG/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="pill inline-flex items-baseline gap-1"><FileText className="w-3 h-3 self-center" /> resume</a> or by <span ref={popupRef} className="relative inline-block">

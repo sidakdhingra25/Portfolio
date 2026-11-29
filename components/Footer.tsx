@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { reveal } from './animations'
 
 export function Footer() {
@@ -15,6 +16,13 @@ export function Footer() {
         made with ❤️ by Sidak Dhingra
       </div>
       <div className="flex gap-2 sm:gap-4">
+        <Link
+          href="/ui-components"
+          style={{ color: 'inherit', textDecoration: 'none' }}
+          className="hover:text-foreground transition-colors"
+        >
+          UI Components
+        </Link>
         <a 
           href="https://www.linkedin.com/in/sidak-dhingra/" 
           target="_blank" 

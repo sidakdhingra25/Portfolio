@@ -1,0 +1,459 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ffffff;
+  color: #18181b;
+  user-select: none;
+}
+
+.canvasHost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.topBar {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.topLink,
+.topBtn {
+  pointer-events: auto;
+  border: none;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(24, 24, 27, 0.6);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.topLink:hover,
+.topBtn:hover {
+  color: #18181b;
+  background: rgba(24, 24, 27, 0.055);
+}
+
+.topLink:focus-visible,
+.topBtn:focus-visible,
+.toolBtn:focus-visible,
+.swatchBtn:focus-visible,
+.discardBtn:focus-visible,
+.restoreBtn:focus-visible,
+.newSheetBtn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.discardCounter {
+  pointer-events: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(24, 24, 27, 0.48);
+  background: rgba(24, 24, 27, 0.045);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2D interactive drawing sheet aligned pixel-for-pixel over the 3D flat paper mesh */
+.sketchOverlay {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow:
+    0 22px 44px -22px rgba(24, 24, 27, 0.16),
+    0 4px 12px -4px rgba(24, 24, 27, 0.05),
+    0 0 0 1px rgba(24, 24, 27, 0.075);
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  will-change: opacity, transform;
+}
+
+.emptyHint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(24, 24, 27, 0.24);
+}
+
+.sketchCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.sketchEntering {
+  animation: freshSheetEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sketchRestoring {
+  animation: restoredSheetSettle 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes freshSheetEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 22px)) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes restoredSheetSettle {
+  0% {
+    opacity: 0;
+    box-shadow:
+      0 6px 16px -10px rgba(24, 24, 27, 0.06),
+      0 0 0 1px rgba(24, 24, 27, 0.03);
+  }
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 22px 44px -22px rgba(24, 24, 27, 0.2),
+      0 4px 12px -4px rgba(24, 24, 27, 0.06),
+      0 0 0 1px rgba(24, 24, 27, 0.075);
+  }
+}
+
+.paperHitBtn {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: transparent;
+  pointer-events: none;
+}
+
+.paperHitBtn:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.7);
+  outline-offset: 6px;
+}
+
+/* Floating Studio Dock */
+.dockWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow:
+    0 12px 30px -10px rgba(24, 24, 27, 0.14),
+    0 2px 6px rgba(24, 24, 27, 0.05);
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  will-change: width;
+}
+
+.dockMeasure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  width: max-content;
+}
+
+.dockInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(24, 24, 27, 0.1);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.toolBtn {
+  position: relative;
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(24, 24, 27, 0.56);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+
+.toolBtn:hover:not(:disabled) {
+  color: #18181b;
+  background: rgba(24, 24, 27, 0.055);
+}
+
+.toolBtn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.toolBtnActive {
+  color: #18181b;
+}
+
+.toolBtnActive:hover:not(:disabled) {
+  background: transparent;
+}
+
+.toolBtnPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.095);
+  z-index: 0;
+}
+
+.toolBtnIcon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatchGroup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 6px;
+}
+
+.swatchBtn {
+  border: none;
+  padding: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.14);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.swatchBtn:hover {
+  transform: scale(1.08);
+}
+
+.swatchBtnActive {
+  transform: scale(1);
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 3.25px #18181b;
+}
+
+.discardBtn {
+  border: none;
+  background: #18181b;
+  color: #ffffff;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.discardBtn:hover {
+  background: #dc2626;
+}
+
+.discardBtn:active,
+.restoreBtn:active,
+.newSheetBtn:active {
+  transform: scale(0.97);
+}
+
+.restoreBtn {
+  border: none;
+  background: rgba(24, 24, 27, 0.06);
+  color: #18181b;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.restoreBtn:hover {
+  background: rgba(24, 24, 27, 0.11);
+}
+
+.newSheetBtn {
+  border: none;
+  background: #18181b;
+  color: #ffffff;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.newSheetBtn:hover {
+  background: #27272a;
+}
+
+.dockHint {
+  font-size: 11.5px;
+  color: rgba(24, 24, 27, 0.42);
+  text-align: center;
+  max-width: 92vw;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .dockWrap {
+    bottom: 14px;
+    padding: 0 12px;
+  }
+
+  .dockMeasure {
+    padding: 5px 6px;
+  }
+
+  .dockInner {
+    gap: 4px;
+  }
+
+  .toolGroup {
+    gap: 1px;
+  }
+
+  .toolBtn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .divider {
+    height: 15px;
+    margin: 0 1px;
+  }
+
+  .swatchGroup {
+    gap: 7px;
+    padding: 0 3px;
+  }
+
+  .swatchBtn {
+    width: 14px;
+    height: 14px;
+  }
+
+  .discardBtn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .discardLabel {
+    display: none;
+  }
+
+  .dockHint {
+    font-size: 11px;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 340px) {
+  .clearMarksBtn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketchEntering,
+  .sketchRestoring {
+    animation: none;
+  }
+}
