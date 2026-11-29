@@ -690,9 +690,12 @@
   margin-top: 2px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
 }
 
-.resetBtn {
+.resetBtn,
+.sourceLink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -706,6 +709,7 @@
   color: #5b616e;
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition:
     color 150ms ease,
@@ -713,7 +717,8 @@
     transform 120ms ease;
 }
 
-:global(.dark) .resetBtn {
+:global(.dark) .resetBtn,
+:global(.dark) .sourceLink {
   background: rgba(24, 26, 32, 0.72);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -725,11 +730,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .resetBtn:hover {
+  .resetBtn:hover,
+  .sourceLink:hover {
     color: #14151a;
     background: rgba(255, 255, 255, 0.94);
   }
-  :global(.dark) .resetBtn:hover {
+  :global(.dark) .resetBtn:hover,
+  :global(.dark) .sourceLink:hover {
     color: #f4f4f5;
     background: rgba(34, 37, 46, 0.92);
   }
@@ -738,11 +745,13 @@
   }
 }
 
-.resetBtn:active {
+.resetBtn:active,
+.sourceLink:active {
   transform: scale(0.96);
 }
 
-.resetBtn:focus-visible {
+.resetBtn:focus-visible,
+.sourceLink:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
