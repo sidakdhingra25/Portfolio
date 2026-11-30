@@ -19,6 +19,12 @@ const widgets = [
     description:
       'A tactile sketchpad where your live drawing crumples into a 3D paper ball on discard and uncrumples back with crease memory.',
   },
+  {
+    slug: 'tab-history-swipe',
+    name: 'Tab History Swipe',
+    description:
+      'Swipe right to navigate back, or swipe and hold to scrub through multi-step tab history.',
+  },
 ]
 
 export default function UiComponentsPage() {
