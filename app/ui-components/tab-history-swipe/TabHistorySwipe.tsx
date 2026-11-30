@@ -169,7 +169,7 @@ export default function TabHistorySwipe() {
           <div className="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center text-[11.5px] text-[var(--muted)]">
             {index > 0 ? (
               <span>
-                Drag right to go back <span className="mx-1 opacity-50">&middot;</span> hold for history
+                Long swipe for menu <span className="mx-1 opacity-50">&middot;</span> hold for history
               </span>
             ) : (
               <button
@@ -280,9 +280,9 @@ function RailButton({
       onContextMenu={
         onLongPress
           ? (e) => {
-              e.preventDefault()
-              onLongPress()
-            }
+            e.preventDefault()
+            onLongPress()
+          }
           : undefined
       }
       className="grid size-7 cursor-pointer place-items-center rounded-md transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
